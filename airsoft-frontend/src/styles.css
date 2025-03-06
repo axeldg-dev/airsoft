@@ -1,1 +1,33 @@
-/* You can add global styles to this file, and also import other style files */
+*, ::after, ::before {
+  box-sizing: initial;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner {
+  border-top: 3px solid #3498db;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  animation: spin 1s linear infinite;
+}
+
+.spinner-big {
+  border-top: 4px solid #3498db;
+  width: 100px;
+  height: 100px;
+  animation: spin 1s linear infinite;
+  border-radius: 50%;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Lato, sans-serif
+}

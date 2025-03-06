@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+header {
+  background: transparent;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  color: white;
+
+
+  .header-left {
+    margin-left: 100px;
+  }
+
+  .header-right {
+    margin-right: 100px;
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+
+      a {
+        margin-right: 20px;
+        color: white;
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-weight: 500;
+        transition: all 0.3s;
+
+        &:hover {
+          color: #3498db;
+        }
+      }
+    }
+  }
+}

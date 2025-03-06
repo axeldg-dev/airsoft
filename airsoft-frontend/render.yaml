@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: airsoft-frontend
+    env: node
+    plan: free
+    buildCommand: "npm install && npm run build"
+    startCommand: "npx http-server ./dist/airsoft-frontend -p $PORT"
+    envVars:
+      - key: NODE_ENV
+        value: production
+    runtime: 

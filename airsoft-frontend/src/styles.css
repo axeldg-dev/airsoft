@@ -3,8 +3,12 @@
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .spinner {
@@ -29,5 +33,51 @@ html, body {
 
 body {
   margin: 0;
-  font-family: Lato, sans-serif
+  font-family: Lato, sans-serif;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20vw;
+}
+
+
+/** Section Title */
+.section-title {
+  margin-bottom: 20px;
+  margin-top: 20px;
+  width: 100%;
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+  }
+
+  .line-and-links {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    gap: 10px;
+
+    .line {
+      height: 2px;
+      width: 40px;
+      background: #3498db;
+    }
+
+    a {
+      color: #3498db;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.3s;
+
+      &:hover {
+        color: #333;
+      }
+    }
+  }
 }

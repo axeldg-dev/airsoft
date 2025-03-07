@@ -1,5 +1,18 @@
-<div>
+<div class="main-container">
   <div class="banner">
     <img src="assets/img/header.jpg" alt="banner">
+  </div>
+
+  <div class="container news">
+    <div class="section-title">
+      <h1>Nouveautés</h1>
+      <div class="line-and-links">
+        <div class="line"></div>
+        <a href="#">voir tout</a>
+      </div>
+    </div>
+
+    <app-cards [cards]="cards"></app-cards>
+
   </div>
 </div>

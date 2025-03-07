@@ -1,0 +1,24 @@
+<div class="cards" *ngIf="cards.length > 0">
+  <div class="card" *ngFor="let card of cards">
+    <img src="assets/img/ak47.jpg" alt="{{ card.name }}">
+    <div class="card-content">
+      <h3>{{ card.name }}</h3>
+      <div class="card-bottom">
+        <div class="tags">
+          <p-tag *ngIf="card.inStock; else outStock" severity="success" value="en stock"></p-tag>
+          <ng-template #outStock>
+            <p-tag severity="danger" value="hors stock"></p-tag>
+          </ng-template>
+
+          <p-tag *ngIf="card.onSale; else onLocation" severity="warn" value="en vente"></p-tag>
+          <ng-template #onLocation>
+            <p-tag severity="info" value="en location"></p-tag>
+          </ng-template>
+        </div>
+
+        <span *ngIf="card.onSale;" class="price">{{ card.price }}€</span>
+        <span *ngIf="!card.onSale;" class="price">à partir de {{ card.price }}€ / mois</span>
+      </div>
+    </div>
+  </div>
+</div>

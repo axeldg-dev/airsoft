@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
 
 header {
-  background: transparent;
+  background: #22252a;
   position: fixed;
   top: 0;
   left: 0;
@@ -11,9 +11,8 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 0;
   color: white;
-
+  transition: background 0.3s ease-in-out;
 
   .header-left {
     margin-left: 100px;
@@ -45,4 +44,8 @@ header {
       }
     }
   }
+}
+
+header.scrolled {
+  background: rgba(0, 0, 0, 0.8);
 }

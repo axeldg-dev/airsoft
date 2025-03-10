@@ -1,12 +1,12 @@
 export interface Product {
+  id: string;
+  priceId: string;
   name: string;
-  image: string;
   description: string;
+  fps: string;
+  interval: string;
+  images: string[];
   price: number;
-  fps: number;
+  isNew: boolean;
   inStock: boolean;
-  new: boolean;
-  onSale: boolean;
-  category: string;
-  brand: string;
 }

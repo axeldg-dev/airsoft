@@ -5,6 +5,9 @@ import {CarouselModule} from 'primeng/carousel';
 import {NgIf} from '@angular/common';
 import {Button} from 'primeng/button';
 import {Tag} from 'primeng/tag';
+import {ApiProductService} from '../../services/api.product.service';
+import {ActivatedRoute} from '@angular/router';
+import {HttpClient, HttpClientModule} from '@angular/common/http';
 
 
 @Component({
@@ -12,18 +15,19 @@ import {Tag} from 'primeng/tag';
   imports: [
     CarouselModule,
     Button,
-    Tag,
     MatIcon,
-    NgIf,
   ],
   templateUrl: './product-details.component.html',
-  styleUrl: './product-details.component.css'
+  styleUrl: './product-details.component.css',
+  providers: [ApiProductService],
 })
 export class ProductDetailsComponent implements OnInit {
 
   product: Product | undefined;
 
   constructor(
+    readonly productService: ApiProductService,
+    readonly activatedRoute: ActivatedRoute
   ) {}
 
   ngOnInit() {
@@ -31,17 +35,11 @@ export class ProductDetailsComponent implements OnInit {
   }
 
   getProduct() {
-    this.product = {
-      name: 'AK-47',
-      image: 'assets/img/ak47.jpg',
-      description: 'The AK-47 is a fully automatic assault rifle that is commonly used in the Russian military.',
-      price: 300.95,
-      fps: 350,
-      inStock: true,
-      new: true,
-      onSale: true,
-      category: 'Assault Rifle',
-      brand: 'Kalashnikov'
+    let id = this.activatedRoute.snapshot.paramMap.get('id');
+    if (id != null) {
+      this.productService.getProductById(id).subscribe((product: Product) => {
+        this.product = product;
+      });
     }
   }
 }

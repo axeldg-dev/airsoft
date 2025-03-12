@@ -1,7 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import { TagModule } from 'primeng/tag';
-import {RouterLink} from '@angular/router';
+import {TagModule} from 'primeng/tag';
+import {Router} from '@angular/router';
+import {filter} from 'rxjs';
 
 
 @Component({
@@ -9,7 +10,6 @@ import {RouterLink} from '@angular/router';
   imports: [
     CommonModule,
     TagModule,
-    RouterLink
   ],
   templateUrl: './cards.component.html',
   styleUrl: './cards.component.css'
@@ -17,11 +17,32 @@ import {RouterLink} from '@angular/router';
 export class CardsComponent implements OnInit {
 
   @Input() cards: any[] = [];
+  @Input() filter: string = '';
 
-  constructor() { }
+  constructor(
+    private router: Router
+  ) { }
 
-  ngOnInit(): void {
+  ngOnInit() {
+    this.filterProduct();
   }
 
-  protected readonly console = console;
+  openProduct(id: string): void {
+      this.router.navigate(['/products/' + id + '/details']);
+  }
+
+  filterProduct(): void {
+    switch (this.filter) {
+      case 'new': {
+        this.cards = this.cards.filter(product => product.new)
+        break;
+      }
+      case '!new': {
+        this.cards = this.cards.filter(product => !product.new)
+        break;
+      }
+    }
+  }
+
+  protected readonly parseFloat = parseFloat;
 }

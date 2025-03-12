@@ -14,9 +14,8 @@ export const routes: Routes = [
     path: '',
     component: MainLayoutComponent,
     children: [
-      {path: '', redirectTo: '/home', pathMatch: 'full'},
-      {path: 'home', component: HomeComponent},
-      {path: 'product', component: ProductDetailsComponent},
+      {path: '', component: HomeComponent},
+      {path: 'products/:id/details', component: ProductDetailsComponent},
     ]
   }
 ]

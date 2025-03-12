@@ -1,28 +1,27 @@
-<div class="padding-side">
+<div class="center-width center-height" *ngIf="loading">
+  <div class="spinner-big"></div>
+</div>
+<div class="padding-side" *ngIf="!loading">
   <div class="product-details">
     <div class="product-image">
-      <img src="assets/img/ak47.jpg" alt="AK47">
+      <img src="{{ product.images[0] }}" alt="{{ product.name }}" />
     </div>
     <div class="product-info">
       <div class="product-section">
-        <h1>{{ product?.name }}</h1>
-        <p>{{ product?.description }}</p>
+        <h1>{{ product.name }}</h1>
+        <p>{{ product.description }}</p>
       </div>
       <div class="separator"></div>
       <div class="price-section">
-        <h3>{{ product?.price }}€</h3>
+        <h3>{{ product.price }}€</h3>
         <div class="tags">
-<!--          <p-tag *ngIf="product?.inStock; else outStock" severity="success" value="en stock"></p-tag>-->
-<!--          <ng-template #outStock>-->
-<!--            <p-tag severity="danger" value="hors stock"></p-tag>-->
-<!--          </ng-template>-->
+          <p-tag *ngIf="product.inStock" severity="success" value="en stock"></p-tag>
+          <p-tag *ngIf="!product.inStock" severity="danger" value="hors stock"></p-tag>
 
-<!--          <p-tag *ngIf="product?.onSale; else onLocation" severity="warn" value="en vente"></p-tag>-->
-<!--          <ng-template #onLocation>-->
-<!--            <p-tag severity="info" value="en location"></p-tag>-->
-<!--          </ng-template>-->
+          <p-tag *ngIf="product.interval == '';" severity="warn" value="vente uniquement"></p-tag>
+          <p-tag *ngIf="product.interval == 'month';" severity="info" value="location uniquement"></p-tag>
 
-<!--          <p-tag *ngIf="product?.new," severity="info" value="nouveau"></p-tag>-->
+          <p-tag *ngIf="product.new" severity="info" value="nouveau"></p-tag>
         </div>
       </div>
       <div class="cart-section">

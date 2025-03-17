@@ -1,22 +1,68 @@
-import {Component, OnInit} from '@angular/core';
-import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {Component} from '@angular/core';
+import {NavigationEnd, Router, RouterLink, RouterOutlet} from '@angular/router';
 import {MatIconModule} from '@angular/material/icon';
+import {CartService} from '../../services/cart.service';
+import {loadStripe} from '@stripe/stripe-js';
+import {environment} from '../../../environments/environment';
+import {HttpClient} from '@angular/common/http';
+import {MatBadge} from '@angular/material/badge';
+import {NgClass} from '@angular/common';
 
 @Component({
   selector: 'app-main-layout',
   imports: [
     RouterLink,
-    RouterLinkActive,
     MatIconModule,
     RouterOutlet,
+    MatBadge,
+    NgClass,
+
+
   ],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.css'
 })
-export class MainLayoutComponent implements OnInit {
+export class MainLayoutComponent {
 
-  constructor() { }
+  isHomePage: boolean = false;
+  stripePromise = loadStripe(environment.stripePublicKey);
 
-  ngOnInit(): void {
+  constructor(
+    protected cartService: CartService,
+    private http: HttpClient,
+    private router: Router
+  ) {
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        this.isHomePage = event.url === '/' || event.url === '/home';
+      }
+    });
+  }
+
+  async pay(): Promise<void> {
+    let articles: any[] = []
+
+    this.cartService.getCart().forEach(productId => {
+      const article = {
+        productId: productId,
+        quantity: 1,
+        currency: 'eur',
+        cancelUrl: environment.frontUrl,
+        successUrl: environment.frontUrl + "/success"
+      };
+
+      articles.push(article)
+    });
+
+    const stripe = await this.stripePromise;
+
+    if (stripe)
+      this.http
+        .post(`${environment.apiUrl}/payment`, articles)
+        .subscribe((data: any) => {
+          stripe.redirectToCheckout({
+            sessionId: data.id,
+          });
+        });
   }
 }

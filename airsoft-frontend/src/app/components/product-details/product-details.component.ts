@@ -1,5 +1,4 @@
 import {Component, OnInit} from '@angular/core';
-import {Product} from '../../models/product.model';
 import {MatIcon} from '@angular/material/icon';
 import {CarouselModule} from 'primeng/carousel';
 import {NgIf} from '@angular/common';
@@ -7,7 +6,8 @@ import {Button} from 'primeng/button';
 import {Tag} from 'primeng/tag';
 import {ApiProductService} from '../../services/api.product.service';
 import {ActivatedRoute} from '@angular/router';
-import {HttpClient, HttpClientModule} from '@angular/common/http';
+import {CartService} from '../../services/cart.service';
+import {Product} from '../../models/product.model';
 
 
 @Component({
@@ -30,14 +30,14 @@ export class ProductDetailsComponent implements OnInit {
 
   constructor(
     readonly productService: ApiProductService,
-    readonly route: ActivatedRoute
-  ) {
+    readonly route: ActivatedRoute,
+    protected cartService: CartService
+) {
   }
 
   ngOnInit() {
     this.getProduct().then(() => {
       this.loading = false;
-      console.log(this.product)
     }).catch(error => {
       console.error(error);
     });

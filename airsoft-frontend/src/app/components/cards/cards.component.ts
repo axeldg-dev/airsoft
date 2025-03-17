@@ -2,7 +2,7 @@ import {Component, Input, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {TagModule} from 'primeng/tag';
 import {Router} from '@angular/router';
-import {filter} from 'rxjs';
+import {Product} from '../../models/product.model';
 
 
 @Component({
@@ -16,7 +16,7 @@ import {filter} from 'rxjs';
 })
 export class CardsComponent implements OnInit {
 
-  @Input() cards: any[] = [];
+  @Input() cards: Product[] = [];
   @Input() filter: string = '';
 
   constructor(
@@ -32,6 +32,7 @@ export class CardsComponent implements OnInit {
   }
 
   filterProduct(): void {
+    console.log(this.cards)
     switch (this.filter) {
       case 'new': {
         this.cards = this.cards.filter(product => product.new)
@@ -43,6 +44,4 @@ export class CardsComponent implements OnInit {
       }
     }
   }
-
-  protected readonly parseFloat = parseFloat;
 }

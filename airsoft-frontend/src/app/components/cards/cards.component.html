@@ -9,14 +9,14 @@
       <h3>{{ card.name }}</h3>
       <div class="separator"></div>
       <div class="card-bottom">
-        <span *ngIf="card.interval == '';" class="price">{{ parseFloat(card.price).toFixed(2) }} €</span>
-        <span *ngIf="card.interval == 'month';" class="price">{{ parseFloat(card.price).toFixed(2) }} € / mois</span>
+        <span *ngIf="card.interval == '';" class="price">{{ card.price.toFixed(2) }} €</span>
+        <span *ngIf="card.interval == 'month';" class="price">{{ card.price.toFixed(2) }} € / mois</span>
 
         <div class="tags">
-          @if (!card.inStock) {
-            <p-tag *ngIf="!card.inStock" severity="danger" value="hors stock"></p-tag>
+          @if (card.quantity <= 0) {
+            <p-tag severity="danger" value="hors stock"></p-tag>
           } @else {
-            <p-tag *ngIf="card.inStock" severity="success" value="en stock"></p-tag>
+            <p-tag severity="success" value="en stock"></p-tag>
             <p-tag *ngIf="card.interval == '';" severity="warn" value="vente uniquement"></p-tag>
             <p-tag *ngIf="card.interval == 'month';" severity="info" value="location uniquement"></p-tag>
             <p-tag *ngIf="card.new" severity="info" value="nouveau"></p-tag>

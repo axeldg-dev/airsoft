@@ -3,12 +3,13 @@ import {AppComponent} from './app.component';
 import {MainLayoutComponent} from './components/main-layout/main-layout.component';
 import {HomeComponent} from './components/home/home.component';
 import {ProductDetailsComponent} from './components/product-details/product-details.component';
-import {StripePaymentComponent} from './components/stripe-payment/stripe-payment.component';
+import {CheckoutComponent} from './components/checkout/checkout.component';
+import {SuccessComponent} from './components/success/success.component';
 
 export const routes: Routes = [
   {
     path: 'payment',
-    component: StripePaymentComponent
+    component: CheckoutComponent
   },
   {
     path: '',
@@ -16,6 +17,7 @@ export const routes: Routes = [
     children: [
       {path: '', component: HomeComponent},
       {path: 'products/:id/details', component: ProductDetailsComponent},
+      {path: 'success', component: SuccessComponent},
     ]
   }
 ]

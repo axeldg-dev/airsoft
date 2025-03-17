@@ -20,5 +20,5 @@ public class ProductDto {
     private ArrayList<String> images;
     private double price;
     private boolean isNew;
-    private boolean inStock;
+    private int quantity;
 }

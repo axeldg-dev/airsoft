@@ -7,6 +7,6 @@ export interface Product {
   interval: string;
   images: string[];
   price: number;
-  isNew: boolean;
-  inStock: boolean;
+  new: boolean;
+  quantity: number;
 }

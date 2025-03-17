@@ -9,7 +9,7 @@
 
   .card {
     min-width: 250px;
-    width: 17vw;
+    width: 18vw;
     height: 45vh;
     display: flex;
     flex-direction: column;
@@ -19,6 +19,7 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     cursor: pointer;
     transition: all 0.3s;
+    padding: 5px;
 
     img {
       width: 100%;

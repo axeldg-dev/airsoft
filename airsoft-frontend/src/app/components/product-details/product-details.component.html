@@ -19,9 +19,9 @@
           <p-tag *ngIf="product.quantity <= 0" severity="danger" value="hors stock"></p-tag>
 
           <p-tag *ngIf="product.interval == '';" severity="warn" value="vente uniquement"></p-tag>
-          <p-tag *ngIf="product.interval == 'month';" severity="info" value="location uniquement"></p-tag>
+          <p-tag *ngIf="product.interval == 'month';" severity="warn" value="location uniquement"></p-tag>
 
-          <p-tag *ngIf="product.isNew" severity="info" value="nouveau"></p-tag>
+          <p-tag *ngIf="product.new" severity="info" value="nouveau"></p-tag>
         </div>
       </div>
       <div class="cart-section">

@@ -1,0 +1,26 @@
+{
+  "/authenticate": {
+    "target": "https://ptl-auth-service.pictet.aws",
+    "secure": false
+  },
+  "/roles": {
+    "target": "https://ptl-auth-service.pictet.aws",
+    "secure": false
+  },
+  "/microverse": {
+    "target": "http://microverse.ptl-eu-tools-prodext.aws.pictet.cloud",
+    "pathRewrite": {
+      "^/microverse": ""
+    },
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/users": {
+    "target": "https://ptl-user-service.pictet.aws",
+    "secure": false
+  },
+  "/circles": {
+    "target": "https://ptl-user-service.pictet.aws",
+    "secure": false
+  }
+}

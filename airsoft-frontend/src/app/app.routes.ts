@@ -1,5 +1,4 @@
-import { Routes } from '@angular/router';
-import {AppComponent} from './app.component';
+import {Routes} from '@angular/router';
 import {MainLayoutComponent} from './components/main-layout/main-layout.component';
 import {HomeComponent} from './components/home/home.component';
 import {ProductDetailsComponent} from './components/product-details/product-details.component';

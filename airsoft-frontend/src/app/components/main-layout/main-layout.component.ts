@@ -39,7 +39,7 @@ export class MainLayoutComponent {
     });
   }
 
-  async pay(): Promise<void> {
+  async goToCart(): Promise<void> {
     let articles: any[] = []
 
     this.cartService.getCart().forEach(productId => {
@@ -56,7 +56,7 @@ export class MainLayoutComponent {
 
     const stripe = await this.stripePromise;
 
-    if (stripe)
+    if (stripe && articles.length > 0)
       this.http
         .post(`${environment.apiUrl}/payment`, articles)
         .subscribe((data: any) => {

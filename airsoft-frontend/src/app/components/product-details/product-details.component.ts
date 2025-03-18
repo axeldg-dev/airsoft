@@ -8,6 +8,9 @@ import {ApiProductService} from '../../services/api.product.service';
 import {ActivatedRoute} from '@angular/router';
 import {CartService} from '../../services/cart.service';
 import {Product} from '../../models/product.model';
+import {environment} from '../../../environments/environment';
+import {loadStripe} from '@stripe/stripe-js';
+import {HttpClient} from '@angular/common/http';
 
 
 @Component({
@@ -25,14 +28,17 @@ import {Product} from '../../models/product.model';
 })
 export class ProductDetailsComponent implements OnInit {
 
+  stripePromise = loadStripe(environment.stripePublicKey);
+
   loading = true;
   product: any;
 
   constructor(
     readonly productService: ApiProductService,
     readonly route: ActivatedRoute,
-    protected cartService: CartService
-) {
+    protected cartService: CartService,
+    private http: HttpClient,
+  ) {
   }
 
   ngOnInit() {
@@ -58,5 +64,26 @@ export class ProductDetailsComponent implements OnInit {
           });
       }
     });
+  }
+
+  async goToSub(productId: String): Promise<void> {
+    const stripe = await this.stripePromise;
+
+    const article = {
+      productId: productId,
+      quantity: 1,
+      currency: 'eur',
+      cancelUrl: environment.frontUrl,
+      successUrl: environment.frontUrl + "/success"
+    };
+
+    if (stripe && article)
+      this.http
+        .post(`${environment.apiUrl}/subscription`, article)
+        .subscribe((data: any) => {
+          stripe.redirectToCheckout({
+            sessionId: data.id,
+          });
+        });
   }
 }

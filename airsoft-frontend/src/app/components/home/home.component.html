@@ -17,19 +17,6 @@
     </div>
     <app-cards *ngIf="!loading" [cards]="cards" [filter]="'new'"></app-cards>
 
-
-    <div class="section-title">
-      <h1>Boutique</h1>
-      <div class="line-and-links">
-        <div class="line"></div>
-        <a href="">voir les nouveautés</a>
-      </div>
-
-      <div class="center-width">
-        <div class="spinner-big" *ngIf="loading"></div>
-      </div>
-      <app-cards *ngIf="!loading" [cards]="cards"></app-cards>
-
       <div class="section-title">
         <h1>Abonnements</h1>
         <div class="line-and-links">
@@ -40,8 +27,19 @@
         <div class="center-width">
           <div class="spinner-big" *ngIf="loading"></div>
         </div>
-
         soon ...
+
+        <div class="section-title">
+          <h1>A Propos</h1>
+          <div class="line-and-links">
+            <div class="line"></div>
+            <a href="#">voir tout</a>
+          </div>
+
+          <div class="center-width">
+            <div class="spinner-big" *ngIf="loading"></div>
+          </div>
+          soon ...
 
     </div>
   </div>

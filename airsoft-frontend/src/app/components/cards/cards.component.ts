@@ -32,7 +32,7 @@ export class CardsComponent implements OnInit {
   }
 
   filterProduct(): void {
-    console.log(this.cards)
+
     switch (this.filter) {
       case 'new': {
         this.cards = this.cards.filter(product => product.new)

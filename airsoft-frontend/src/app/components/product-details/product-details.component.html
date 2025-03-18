@@ -13,7 +13,10 @@
       </div>
       <div class="separator"></div>
       <div class="price-section">
-        <h3>{{ product.price.toFixed(2) }} €</h3>
+        <div class="price">
+          <h3>{{ product.price.toFixed(2) }} €</h3>
+          <span *ngIf="product.interval == 'month'">/ mois</span>
+        </div>
         <div class="tags">
           <p-tag *ngIf="product.quantity > 0" severity="success" value="en stock"></p-tag>
           <p-tag *ngIf="product.quantity <= 0" severity="danger" value="hors stock"></p-tag>
@@ -25,9 +28,14 @@
         </div>
       </div>
       <div class="cart-section">
-        <p>Passez commande avant 14h (21h42 restantes) pour recevoir ce produit à partir du 11/03/25</p>
-        <p-button label="Ajouter au panier" (onClick)="cartService.addToCart(product.id)">
+        <p *ngIf="product.interval == 'month';">Aucune condition d'arrêt, vous pouvez résilier à tout moment</p>
+        <p>Passez commande avant le ... pour recevoir ce produit à partir du ... </p>
+        <p-button class="cart-button" *ngIf="product.interval == ''" label="Ajouter au panier" (onClick)="cartService.addToCart(product.id)">
           <mat-icon slot="icon" aria-hidden="false">add_shopping_cart</mat-icon>
+        </p-button>
+
+        <p-button class="cart-button" *ngIf="product.interval == 'month'" label="Louer" (onClick)="goToSub(product.id)">
+          <mat-icon slot="icon" aria-hidden="false">keyboard_arrow_right</mat-icon>
         </p-button>
       </div>
     </div>

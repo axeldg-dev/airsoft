@@ -9,7 +9,7 @@
         <a routerLink="/shop">Boutique</a>
         <a routerLink="/reservations">Réservations</a>
         <a routerLink="/contact">Contact</a>
-        <a (click)="pay()">
+        <a (click)="goToCart()">
           <mat-icon class="material-icons" matBadge="{{ cartService.getCart().length }}">shopping_cart</mat-icon>
         </a>
       </nav>

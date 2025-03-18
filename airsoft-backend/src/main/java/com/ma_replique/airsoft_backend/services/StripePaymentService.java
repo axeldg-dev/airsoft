@@ -14,6 +14,25 @@ import java.util.Map;
 
 public class StripePaymentService {
 
+    public Map<String, String> payment(List<CheckoutDto> checkoutDtos) throws StripeException {
+        List<PaymentDto> paymentDtos = getPrice(checkoutDtos);
+
+        SessionCreateParams params = SessionCreateParams.builder()
+                .addPaymentMethodType(SessionCreateParams.PaymentMethodType.CARD)
+                .setMode(SessionCreateParams.Mode.PAYMENT)
+                .setSuccessUrl(paymentDtos.getFirst().getSuccessUrl())
+                .setCancelUrl(paymentDtos.getFirst().getCancelUrl())
+                .addAllLineItem(getLineItems(paymentDtos))
+                .setBillingAddressCollection(SessionCreateParams.BillingAddressCollection.REQUIRED)
+                .setAllowPromotionCodes(true)
+                .build();
+
+        Session session = Session.create(params);
+        Map<String, String> responseData = new HashMap<>();
+        responseData.put("id", session.getId());
+        return responseData;
+    }
+
     public List<PaymentDto> getPrice(List<CheckoutDto> checkoutDtos) {
         ArrayList<PaymentDto> paymentDtos = new ArrayList<>();
 
@@ -44,23 +63,5 @@ public class StripePaymentService {
             );
         });
         return lineItems;
-    }
-
-    public Map<String, String> payment(List<PaymentDto> payment) throws StripeException {
-
-        SessionCreateParams params = SessionCreateParams.builder()
-                .addPaymentMethodType(SessionCreateParams.PaymentMethodType.CARD)
-                .setMode(SessionCreateParams.Mode.PAYMENT)
-                .setSuccessUrl(payment.getFirst().getSuccessUrl())
-                .setCancelUrl(payment.getFirst().getCancelUrl())
-                .addAllLineItem(getLineItems(payment))
-                .setBillingAddressCollection(SessionCreateParams.BillingAddressCollection.REQUIRED)
-                .setAllowPromotionCodes(true)
-                .build();
-
-        Session session = Session.create(params);
-        Map<String, String> responseData = new HashMap<>();
-        responseData.put("id", session.getId());
-        return responseData;
     }
 }

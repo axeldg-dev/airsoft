@@ -20,7 +20,6 @@ public class StripePaymentController {
 
     @PostMapping
     public Map<String, String> paymentWithCheckoutPage(@RequestBody List<CheckoutDto> checkoutDtos) throws StripeException {
-        List<PaymentDto> paymentDtos = stripePaymentService.getPrice(checkoutDtos);
-        return stripePaymentService.payment(paymentDtos);
+        return stripePaymentService.payment(checkoutDtos);
     }
 }

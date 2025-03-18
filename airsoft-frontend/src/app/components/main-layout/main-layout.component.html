@@ -1,22 +1,25 @@
 <body>
-  <header [ngClass]="{'transparent-header': isHomePage, 'black-header': !isHomePage}">
-    <div class="header-left">
-      <h1>LOGO</h1>
-    </div>
-    <div class="header-right">
-      <nav class="menu">
-        <a routerLink="">Accueil</a>
-        <a routerLink="/shop">Boutique</a>
-        <a routerLink="/reservations">Réservations</a>
-        <a routerLink="/contact">Contact</a>
-        <a (click)="goToCart()">
-          <mat-icon class="material-icons" matBadge="{{ cartService.getCart().length }}">shopping_cart</mat-icon>
-        </a>
-      </nav>
-    </div>
-  </header>
+<header [ngClass]="{'transparent-header': isHomePage, 'black-header': !isHomePage}">
+  <div class="header-left">
+    <h1>LOGO</h1>
+    <button class="mobile-menu-toggle" (click)="toggleMobileMenu()">
+      <mat-icon>{{ isMobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
+    </button>
+  </div>
+  <div class="header-right" [ngClass]="{'show-mobile-menu': isMobileMenuOpen}">
+    <nav class="menu">
+      <a routerLink="" (click)="closeMobileMenu()">Accueil</a>
+      <a routerLink="/shop" (click)="closeMobileMenu()">Boutique</a>
+      <a routerLink="/reservations" (click)="closeMobileMenu()">Réservations</a>
+      <a routerLink="/contact" (click)="closeMobileMenu()">Contact</a>
+      <a (click)="goToCart(); closeMobileMenu()">
+        <mat-icon class="material-icons" matBadge="{{ cartService.getCart().length }}">shopping_cart</mat-icon>
+      </a>
+    </nav>
+  </div>
+</header>
 
-  <main>
-    <router-outlet></router-outlet>
-  </main>
+<main>
+  <router-outlet></router-outlet>
+</main>
 </body>

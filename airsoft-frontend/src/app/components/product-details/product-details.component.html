@@ -1,10 +1,10 @@
 <div class="center-width center-height" *ngIf="loading">
   <div class="spinner-big"></div>
 </div>
-<div class="padding-side" *ngIf="!loading">
+<div class="padding-side center-height center-width" *ngIf="!loading">
   <div class="product-details">
     <div class="product-image">
-      <img src="{{ product.images[0] }}" alt="{{ product.name }}" />
+      <img class="main-image" src="{{ product.images[0] }}" alt="{{ product.name }}"/>
     </div>
     <div class="product-info">
       <div class="product-section">
@@ -30,11 +30,23 @@
       <div class="cart-section">
         <p *ngIf="product.interval == 'month';">Aucune condition d'arrêt, vous pouvez résilier à tout moment</p>
         <p>Passez commande avant le ... pour recevoir ce produit à partir du ... </p>
-        <p-button class="cart-button" *ngIf="product.interval == ''" label="Ajouter au panier" (onClick)="cartService.addToCart(product.id)">
+        <p-button
+          class="cart-button"
+          label="Ajouter au panier"
+          *ngIf="product.interval == ''"
+          (onClick)="cartService.addToCart(product)"
+          [disabled]="product.quantity <= 0"
+        >
           <mat-icon slot="icon" aria-hidden="false">add_shopping_cart</mat-icon>
         </p-button>
 
-        <p-button class="cart-button" *ngIf="product.interval == 'month'" label="Louer" (onClick)="goToSub(product.id)">
+        <p-button
+          class="cart-button"
+          label="Louer"
+          *ngIf="product.interval == 'month'"
+          (onClick)="goToSub(product.id)"
+          [disabled]="product.quantity <= 0"
+        >
           <mat-icon slot="icon" aria-hidden="false">keyboard_arrow_right</mat-icon>
         </p-button>
       </div>

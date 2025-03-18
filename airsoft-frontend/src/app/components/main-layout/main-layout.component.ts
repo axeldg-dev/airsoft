@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {NavigationEnd, Router, RouterLink, RouterOutlet} from '@angular/router';
 import {MatIconModule} from '@angular/material/icon';
 import {CartService} from '../../services/cart.service';
@@ -22,9 +22,10 @@ import {NgClass} from '@angular/common';
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.css'
 })
-export class MainLayoutComponent {
+export class MainLayoutComponent implements OnInit {
 
   isHomePage: boolean = false;
+  isMobileMenuOpen: boolean = false;
   stripePromise = loadStripe(environment.stripePublicKey);
 
   constructor(
@@ -39,12 +40,16 @@ export class MainLayoutComponent {
     });
   }
 
+  ngOnInit(): void {
+    this.cartService.loadCart();
+  }
+
   async goToCart(): Promise<void> {
     let articles: any[] = []
 
-    this.cartService.getCart().forEach(productId => {
+    this.cartService.getCart().forEach(product => {
       const article = {
-        productId: productId,
+        productId: product.id,
         quantity: 1,
         currency: 'eur',
         cancelUrl: environment.frontUrl,
@@ -64,5 +69,13 @@ export class MainLayoutComponent {
             sessionId: data.id,
           });
         });
+  }
+
+  toggleMobileMenu() {
+    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  }
+
+  closeMobileMenu() {
+    this.isMobileMenuOpen = false;
   }
 }

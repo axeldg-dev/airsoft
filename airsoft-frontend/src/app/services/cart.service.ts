@@ -1,27 +1,38 @@
 import { Injectable } from '@angular/core';
+import {Product} from '../models/product.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CartService {
-  private cart: string[] = [];
+  private cart: Product[] = [];
 
   constructor() {}
 
-  getCart(): string[] {
+  saveCart() {
+    localStorage.setItem('cart', JSON.stringify(this.cart));
+  }
+
+  loadCart() {
+    this.cart = JSON.parse(<string>localStorage.getItem('cart')) || [];
+  }
+
+  getCart(): Product[] {
     return this.cart;
   }
 
-  addToCart(item: string) {
+  addToCart(item: Product) {
     this.cart.push(item);
-    localStorage.setItem("cart",this.cart.toString());
+    this.saveCart();
   }
 
-  removeFromCart(item: string) {
+  removeFromCart(item: Product) {
     this.cart = this.cart.filter(i => i !== item);
+    this.saveCart();
   }
 
   clearCart() {
     this.cart = [];
+    this.saveCart();
   }
 }

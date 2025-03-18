@@ -7,7 +7,6 @@ import {Tag} from 'primeng/tag';
 import {ApiProductService} from '../../services/api.product.service';
 import {ActivatedRoute} from '@angular/router';
 import {CartService} from '../../services/cart.service';
-import {Product} from '../../models/product.model';
 import {environment} from '../../../environments/environment';
 import {loadStripe} from '@stripe/stripe-js';
 import {HttpClient} from '@angular/common/http';
@@ -21,6 +20,7 @@ import {HttpClient} from '@angular/common/http';
     MatIcon,
     Tag,
     NgIf,
+
   ],
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.css',

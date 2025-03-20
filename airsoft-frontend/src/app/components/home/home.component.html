@@ -1,46 +1,79 @@
 <div class="main-container">
-  <div class="banner">
-    <img src="assets/img/header.jpg" alt="banner">
+  <!-- Hero Banner -->
+  <div class="banner-container">
+    <div class="banner">
+      <img src="assets/img/header.jpg" alt="banner">
+    </div>
+    <div class="banner-content">
+      <h1>Découvrez Notre Univers Airsoft</h1>
+      <p>Équipement de qualité, accessoires professionnels et expériences uniques pour tous les passionnés</p>
+      <button class="banner-btn" routerLink="/shop">Explorer la boutique</button>
+    </div>
   </div>
 
-  <div class="padding-side news">
-    <div class="section-title">
-      <h1>Nouveautés</h1>
-      <div class="line-and-links">
-        <div class="line"></div>
-        <a href="">voir tout</a>
+  <div class="content-wrapper">
+
+    <!-- Abonnements Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Abonnements</h2>
+        <p class="section-subtitle">Nos formules d'abonnement vous permettent d'accéder à des avantages exclusifs et des économies.</p>
+        <a routerLink="/shop" [queryParams]="{filter: 'subscription'}" class="view-all">Voir tous les abonnements</a>
       </div>
-    </div>
 
-    <div class="center-width">
-      <div class="spinner-big" *ngIf="loading"></div>
-    </div>
-    <app-cards *ngIf="!loading" [cards]="cards" [filter]="'new'"></app-cards>
-
-      <div class="section-title">
-        <h1>Abonnements</h1>
-        <div class="line-and-links">
-          <div class="line"></div>
-          <a href="#">voir tout</a>
+      <div class="products-grid">
+        <div class="loading-container" *ngIf="loading">
+          <div class="spinner"></div>
         </div>
-
-        <div class="center-width">
-          <div class="spinner-big" *ngIf="loading"></div>
+        <app-cards *ngIf="!loading && subscriptionProducts.length > 0" [cards]="subscriptionProducts"></app-cards>
+        <div *ngIf="!loading && subscriptionProducts.length === 0" class="empty-message">
+          <p>Nos abonnements seront bientôt disponibles. Restez à l'affût pour des offres exclusives!</p>
         </div>
-        soon ...
+      </div>
+    </section>
 
-        <div class="section-title">
-          <h1>A Propos</h1>
-          <div class="line-and-links">
-            <div class="line"></div>
-            <a href="#">voir tout</a>
-          </div>
+    <!-- Nouveautés Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Boutique</h2>
+        <p class="section-subtitle">Découvrez nos répliques les plus populaires et nos dernières nouveautés.</p>
+        <a routerLink="/shop" [queryParams]="{filter: 'sale'}" class="view-all">Voir toute la collection</a>
+      </div>
 
-          <div class="center-width">
-            <div class="spinner-big" *ngIf="loading"></div>
-          </div>
-          soon ...
+      <div class="products-grid">
+        <div class="loading-container" *ngIf="loading">
+          <div class="spinner"></div>
+        </div>
+        <app-cards *ngIf="!loading" [cards]="saleProducts"></app-cards>
+      </div>
+    </section>
 
-    </div>
+    <!-- À Propos Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Notre Histoire</h2>
+        <p class="section-subtitle">Découvrez comment notre passion pour l'airsoft nous a conduits à créer cette boutique spécialisée.</p>
+      </div>
+
+      <div class="about-section">
+        <div class="about-image">
+          <img src="assets/img/about.avif" alt="À propos de nous">
+        </div>
+        <div class="about-content">
+          <h3>Passion & Expertise</h3>
+          <p>
+            Fondée avec passion, notre entreprise s'engage à vous offrir des produits d'airsoft de qualité exceptionnelle.
+            Notre équipe, composée d'experts et de passionnés, sélectionne rigoureusement chaque article pour garantir performance,
+            fiabilité et satisfaction.
+          </p>
+          <p>
+            Que vous soyez débutant ou joueur confirmé, nous vous proposons un accompagnement personnalisé
+            et des conseils adaptés à votre niveau et à vos besoins spécifiques. Notre objectif est de rendre
+            ce sport accessible à tous tout en offrant le meilleur du matériel aux plus exigeants.
+          </p>
+          <button class="banner-btn about-btn" routerLink="/about">Notre histoire complète</button>
+        </div>
+      </div>
+    </section>
   </div>
 </div>

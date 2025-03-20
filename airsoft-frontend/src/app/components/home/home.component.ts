@@ -1,46 +1,66 @@
-import {Component, OnInit} from '@angular/core';
-import {CardsComponent} from '../cards/cards.component';
-import {Product} from '../../models/product.model';
-import {ApiProductService} from '../../services/api.product.service';
-import {HttpClientModule} from '@angular/common/http';
-import {NgIf} from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { CardsComponent } from '../cards/cards.component';
+import { Product } from '../../models/product.model';
+import { ApiProductService } from '../../services/api.product.service';
+import { HttpClientModule } from '@angular/common/http';
+import { finalize, catchError } from 'rxjs/operators';
+import { of } from 'rxjs';
 
 @Component({
   selector: 'app-home',
   imports: [
+    CommonModule,
     CardsComponent,
     HttpClientModule,
-    NgIf
+    RouterLink
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
   providers: [ApiProductService],
 })
 export class HomeComponent implements OnInit {
-
   loading = true;
-  cards: Product[] = [];
+  error = false;
+  allProducts: Product[] = [];
+  saleProducts: Product[] = [];
+  subscriptionProducts: Product[] = [];
 
   constructor(
     readonly productService: ApiProductService
   ) { }
 
   ngOnInit(): void {
-    this.loadCards().then(() => {
-      this.loading = false;
-    }).catch(error => {
-      console.error(error);
-    });
+    this.loadProducts();
   }
 
-  async loadCards(): Promise<void> {
-    return new Promise((resolve, reject) => {
-      this.productService.getProducts().subscribe(products => {
-        this.cards = products;
-        resolve();
-      }, error => {
-        reject(error);
+  loadProducts(): void {
+    this.loading = true;
+    this.productService.getProducts()
+      .pipe(
+        catchError(error => {
+          console.error('Error loading products:', error);
+          this.error = true;
+          return of([] as Product[]);
+        }),
+        finalize(() => {
+          this.loading = false;
+        })
+      )
+      .subscribe(products => {
+        this.allProducts = products;
+        this.filterProducts();
       });
-    });
+  }
+
+  filterProducts(): void {
+    this.subscriptionProducts = this.allProducts
+      .filter(product => product.interval === 'month')
+      .slice(0, 3);
+
+    this.saleProducts = this.allProducts
+      .filter(product => product.interval !== 'month')
+      .slice(0, 3)
   }
 }

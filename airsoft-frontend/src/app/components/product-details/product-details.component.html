@@ -1,43 +1,61 @@
 <div class="center-width center-height" *ngIf="loading">
   <div class="spinner-big"></div>
 </div>
-<div class="padding-side center-height center-width" *ngIf="!loading">
+
+<div class="padding-side" *ngIf="!loading">
   <div class="product-details">
     <div class="product-image">
+      <div class="new-ribbon" *ngIf="product.new">Nouveau</div>
       <img class="main-image" src="{{ product.images[0] }}" alt="{{ product.name }}"/>
     </div>
+
     <div class="product-info">
       <div class="product-section">
         <h1>{{ product.name }}</h1>
         <p>{{ product.description }}</p>
       </div>
+
       <div class="separator"></div>
+
       <div class="price-section">
         <div class="price">
           <h3>{{ product.price.toFixed(2) }} €</h3>
           <span *ngIf="product.interval == 'month'">/ mois</span>
         </div>
+
         <div class="tags">
           <p-tag *ngIf="product.quantity > 0" severity="success" value="en stock"></p-tag>
           <p-tag *ngIf="product.quantity <= 0" severity="danger" value="hors stock"></p-tag>
-
           <p-tag *ngIf="product.interval == '';" severity="warn" value="vente uniquement"></p-tag>
           <p-tag *ngIf="product.interval == 'month';" severity="warn" value="location uniquement"></p-tag>
-
-          <p-tag *ngIf="product.new" severity="info" value="nouveau"></p-tag>
         </div>
       </div>
+
       <div class="cart-section">
         <p *ngIf="product.interval == 'month';">Aucune condition d'arrêt, vous pouvez résilier à tout moment</p>
         <p>Passez commande avant le ... pour recevoir ce produit à partir du ... </p>
+
         <p-button
           class="cart-button"
-          label="Ajouter au panier"
-          *ngIf="product.interval == ''"
-          (onClick)="cartService.addToCart(product)"
+          *ngIf="product.interval == '' && !addingToCart"
+          (onClick)="addToCartWithAnimation()"
           [disabled]="product.quantity <= 0"
+          severity="primary"
+          size="large"
+          label="Ajouter au panier"
         >
           <mat-icon slot="icon" aria-hidden="false">add_shopping_cart</mat-icon>
+        </p-button>
+
+        <p-button
+          class="cart-button success-button"
+          *ngIf="product.interval == '' && addingToCart"
+          severity="success"
+          size="large"
+          [disabled]="true"
+          label="Ajouté"
+        >
+          <mat-icon slot="icon" aria-hidden="false">check</mat-icon>
         </p-button>
 
         <p-button
@@ -46,6 +64,8 @@
           *ngIf="product.interval == 'month'"
           (onClick)="goToSub(product.id)"
           [disabled]="product.quantity <= 0"
+          severity="primary"
+          size="large"
         >
           <mat-icon slot="icon" aria-hidden="false">keyboard_arrow_right</mat-icon>
         </p-button>
@@ -53,4 +73,3 @@
     </div>
   </div>
 </div>
-

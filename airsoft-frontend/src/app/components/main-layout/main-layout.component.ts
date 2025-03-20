@@ -1,23 +1,22 @@
-import {Component, OnInit} from '@angular/core';
-import {NavigationEnd, Router, RouterLink, RouterOutlet} from '@angular/router';
+import {Component, OnInit, HostListener} from '@angular/core';
+import {NavigationEnd, Router, RouterLink, RouterOutlet, RouterLinkActive} from '@angular/router';
 import {MatIconModule} from '@angular/material/icon';
 import {CartService} from '../../services/cart.service';
 import {loadStripe} from '@stripe/stripe-js';
 import {environment} from '../../../environments/environment';
 import {HttpClient} from '@angular/common/http';
-import {MatBadge} from '@angular/material/badge';
+import {MatBadgeModule} from '@angular/material/badge';
 import {NgClass} from '@angular/common';
 
 @Component({
   selector: 'app-main-layout',
   imports: [
     RouterLink,
+    RouterLinkActive,
     MatIconModule,
     RouterOutlet,
-    MatBadge,
+    MatBadgeModule,
     NgClass,
-
-
   ],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.css'
@@ -26,6 +25,7 @@ export class MainLayoutComponent implements OnInit {
 
   isHomePage: boolean = false;
   isMobileMenuOpen: boolean = false;
+  isScrolled: boolean = false;
   stripePromise = loadStripe(environment.stripePublicKey);
 
   constructor(
@@ -36,16 +36,27 @@ export class MainLayoutComponent implements OnInit {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         this.isHomePage = event.url === '/' || event.url === '/home';
+        window.scrollTo(0, 0);
       }
     });
   }
 
   ngOnInit(): void {
     this.cartService.loadCart();
+    this.checkScroll();
+  }
+
+  @HostListener('window:scroll')
+  checkScroll() {
+    this.isScrolled = window.scrollY > 50;
   }
 
   async goToCart(): Promise<void> {
-    let articles: any[] = []
+    if (this.cartService.getCart().length === 0) {
+      return;
+    }
+
+    let articles: any[] = [];
 
     this.cartService.getCart().forEach(product => {
       const article = {
@@ -56,7 +67,7 @@ export class MainLayoutComponent implements OnInit {
         successUrl: environment.frontUrl + "/success"
       };
 
-      articles.push(article)
+      articles.push(article);
     });
 
     const stripe = await this.stripePromise;

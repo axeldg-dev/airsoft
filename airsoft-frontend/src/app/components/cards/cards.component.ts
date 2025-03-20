@@ -17,31 +17,15 @@ import {Product} from '../../models/product.model';
 export class CardsComponent implements OnInit {
 
   @Input() cards: Product[] = [];
-  @Input() filter: string = '';
 
   constructor(
     private router: Router
   ) { }
 
   ngOnInit() {
-    this.filterProduct();
   }
 
   openProduct(id: string): void {
       this.router.navigate(['/products/' + id + '/details']);
-  }
-
-  filterProduct(): void {
-
-    switch (this.filter) {
-      case 'new': {
-        this.cards = this.cards.filter(product => product.new)
-        break;
-      }
-      case '!new': {
-        this.cards = this.cards.filter(product => !product.new)
-        break;
-      }
-    }
   }
 }

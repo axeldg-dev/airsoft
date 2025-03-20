@@ -3,14 +3,17 @@
     class="card"
     *ngFor="let card of cards"
     (click)="openProduct(card.id)"
+    [ngClass]="{'new-product': card.new}"
   >
     <img src="{{ card.images[0] }}" alt="{{ card.name }}" />
     <div class="card-content">
       <h3>{{ card.name }}</h3>
       <div class="separator"></div>
       <div class="card-bottom">
-        <span *ngIf="card.interval == '';" class="price">{{ card.price.toFixed(2) }} €</span>
-        <span *ngIf="card.interval == 'month';" class="price">{{ card.price.toFixed(2) }} € / mois</span>
+        <div class="price-container">
+          <span *ngIf="card.interval == '';" class="price">{{ card.price.toFixed(2) }} €</span>
+          <span *ngIf="card.interval == 'month';" class="price">{{ card.price.toFixed(2) }} € <span class="price-suffix">/ mois</span></span>
+        </div>
 
         <div class="tags">
           @if (card.quantity <= 0) {
@@ -19,7 +22,6 @@
             <p-tag severity="success" value="en stock"></p-tag>
             <p-tag *ngIf="card.interval == '';" severity="warn" value="vente uniquement"></p-tag>
             <p-tag *ngIf="card.interval == 'month';" severity="warn" value="location uniquement"></p-tag>
-            <p-tag *ngIf="card.new" severity="info" value="nouveau"></p-tag>
           }
         </div>
       </div>

@@ -5,7 +5,7 @@ import {NgIf} from '@angular/common';
 import {Button} from 'primeng/button';
 import {Tag} from 'primeng/tag';
 import {ApiProductService} from '../../services/api.product.service';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {CartService} from '../../services/cart.service';
 import {environment} from '../../../environments/environment';
 import {loadStripe} from '@stripe/stripe-js';
@@ -20,7 +20,6 @@ import {HttpClient} from '@angular/common/http';
     MatIcon,
     Tag,
     NgIf,
-
   ],
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.css',
@@ -32,12 +31,14 @@ export class ProductDetailsComponent implements OnInit {
 
   loading = true;
   product: any;
+  addingToCart = false;
 
   constructor(
     readonly productService: ApiProductService,
     readonly route: ActivatedRoute,
     protected cartService: CartService,
     private http: HttpClient,
+    private router: Router
   ) {
   }
 
@@ -64,6 +65,11 @@ export class ProductDetailsComponent implements OnInit {
           });
       }
     });
+  }
+
+  addToCartWithAnimation() {
+    this.addingToCart = true;
+    this.cartService.addToCart(this.product);
   }
 
   async goToSub(productId: String): Promise<void> {

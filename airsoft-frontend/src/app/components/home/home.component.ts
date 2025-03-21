@@ -7,6 +7,7 @@ import { ApiProductService } from '../../services/api.product.service';
 import { HttpClientModule } from '@angular/common/http';
 import { finalize, catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
+import {FooterComponent} from '../footer/footer.component';
 
 @Component({
   selector: 'app-home',
@@ -14,7 +15,8 @@ import { of } from 'rxjs';
     CommonModule,
     CardsComponent,
     HttpClientModule,
-    RouterLink
+    RouterLink,
+    FooterComponent
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',

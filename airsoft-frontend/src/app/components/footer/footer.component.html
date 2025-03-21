@@ -1,0 +1,53 @@
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h4>À Propos de Nous</h4>
+      <p>Votre destination n°1 pour les équipements d'airsoft de qualité. Nous proposons des ventes et des locations pour les débutants comme pour les joueurs expérimentés.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Liens Rapides</h4>
+      <ul class="footer-links">
+        <li><a routerLink="/">Accueil</a></li>
+        <li><a routerLink="/products">Boutique</a></li>
+        <li><a routerLink="/products" [queryParams]="{filter: 'subscription'}">Locations</a></li>
+        <li><a routerLink="/about">À Propos</a></li>
+        <li><a routerLink="/contact">Contact</a></li>
+        <li><a routerLink="/blog">Blog & Actualités</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Informations Utiles</h4>
+      <ul class="footer-links">
+        <li><a href="#">Conditions Générales</a></li>
+        <li><a href="#">Politique de Confidentialité</a></li>
+        <li><a href="#">Guide des Tailles</a></li>
+        <li><a href="#">Aide & FAQ</a></li>
+        <li><a href="#">Livraison & Retours</a></li>
+        <li><a href="#">Garanties</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p>Inscrivez-vous pour recevoir nos offres exclusives et les dernières nouveautés.</p>
+      <div class="footer-newsletter">
+        <input type="email" placeholder="Votre adresse email">
+        <button>S'inscrire</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; {{currentYear}} Airsoft Shop. Tous droits réservés.</p>
+    <p>Conçu avec passion par des joueurs, pour des joueurs.</p>
+  </div>
+</footer>

@@ -89,4 +89,6 @@ export class MainLayoutComponent implements OnInit {
   closeMobileMenu() {
     this.isMobileMenuOpen = false;
   }
+
+
 }

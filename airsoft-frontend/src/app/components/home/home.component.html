@@ -7,18 +7,17 @@
     <div class="banner-content">
       <h1>Découvrez Notre Univers Airsoft</h1>
       <p>Équipement de qualité, accessoires professionnels et expériences uniques pour tous les passionnés</p>
-      <button class="banner-btn" routerLink="/shop">Explorer la boutique</button>
+      <button class="banner-btn" routerLink="/products">Explorer la boutique</button>
     </div>
   </div>
 
   <div class="content-wrapper">
 
-    <!-- Abonnements Section -->
     <section class="section">
       <div class="section-header">
-        <h2 class="section-title">Abonnements</h2>
-        <p class="section-subtitle">Nos formules d'abonnement vous permettent d'accéder à des avantages exclusifs et des économies.</p>
-        <a routerLink="/shop" [queryParams]="{filter: 'subscription'}" class="view-all">Voir tous les abonnements</a>
+        <h2 class="section-title">Locations</h2>
+        <p class="section-subtitle">Découvrez nos répliques de location et profitez d'une expérience de jeu inoubliable.</p>
+        <a routerLink="/products" [queryParams]="{filter: 'subscription'}" class="view-all">Voir toutes les locations</a>
       </div>
 
       <div class="products-grid">
@@ -32,12 +31,11 @@
       </div>
     </section>
 
-    <!-- Nouveautés Section -->
     <section class="section">
       <div class="section-header">
         <h2 class="section-title">Boutique</h2>
         <p class="section-subtitle">Découvrez nos répliques les plus populaires et nos dernières nouveautés.</p>
-        <a routerLink="/shop" [queryParams]="{filter: 'sale'}" class="view-all">Voir toute la collection</a>
+        <a routerLink="/products" [queryParams]="{filter: 'sale'}" class="view-all">Voir toute la collection</a>
       </div>
 
       <div class="products-grid">
@@ -77,3 +75,5 @@
     </section>
   </div>
 </div>
+
+<app-footer></app-footer>

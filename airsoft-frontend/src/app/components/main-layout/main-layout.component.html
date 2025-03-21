@@ -9,8 +9,9 @@
   <div class="header-right" [ngClass]="{'show-mobile-menu': isMobileMenuOpen}">
     <nav class="menu">
       <a routerLink="" (click)="closeMobileMenu()" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Accueil</a>
-      <a routerLink="/shop" (click)="closeMobileMenu()" routerLinkActive="active">Boutique</a>
-      <a routerLink="/reservations" (click)="closeMobileMenu()" routerLinkActive="active">Réservations</a>
+      <a routerLink="/products" (click)="closeMobileMenu()" routerLinkActive="active">Boutique</a>
+      <a routerLink="/subscriptions" (click)="closeMobileMenu()" routerLinkActive="active">Abonnements</a>
+      <a routerLink="/about" (click)="closeMobileMenu()" routerLinkActive="active">A propos</a>
       <a routerLink="/contact" (click)="closeMobileMenu()" routerLinkActive="active">Contact</a>
       <a class="cart-icon" (click)="goToCart(); closeMobileMenu()">
         <mat-icon matBadge="{{ cartService.getCart().length }}" matBadgeColor="warn" [matBadgeHidden]="cartService.getCart().length === 0">shopping_cart</mat-icon>

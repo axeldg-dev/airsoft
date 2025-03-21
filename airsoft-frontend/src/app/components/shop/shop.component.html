@@ -1,0 +1,69 @@
+<div class="main-container padding-side">
+  <div class="content-wrapper">
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Boutique</h2>
+        <p class="section-subtitle">Bienvenue dans notre boutique, découvrez nos produits en promotion</p>
+      </div>
+
+      <!-- Système de filtres -->
+      <div class="filter-container">
+        <div class="filter-buttons">
+          <button
+            class="filter-btn"
+            [ngClass]="{'active': activeFilter === 'all'}"
+            (click)="setFilter('all')">
+            Tous les produits
+          </button>
+          <button
+            class="filter-btn"
+            [ngClass]="{'active': activeFilter === 'sale'}"
+            (click)="setFilter('sale')">
+            Produits en vente
+          </button>
+          <button
+            class="filter-btn"
+            [ngClass]="{'active': activeFilter === 'subscription'}"
+            (click)="setFilter('subscription')">
+            Produits en location
+          </button>
+        </div>
+
+        <!-- Filtres supplémentaires -->
+        <div class="advanced-filters">
+          <div class="sort-control">
+            <label for="sort-select">Trier par:</label>
+            <select id="sort-select" (change)="sortProducts($event)">
+              <option value="default">Par défaut</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="name-asc">Nom A-Z</option>
+              <option value="name-desc">Nom Z-A</option>
+            </select>
+          </div>
+
+          <div class="search-box">
+            <input
+              type="text"
+              placeholder="Rechercher un produit..."
+              [(ngModel)]="searchTerm"
+              (input)="applyFilters()">
+            <button class="search-btn" *ngIf="searchTerm" (click)="clearSearch()">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="loading-container" *ngIf="loading">
+        <div class="spinner-big"></div>
+      </div>
+
+      <div class="products-grid" *ngIf="!loading">
+        <app-cards [cards]="displayedProducts"></app-cards>
+      </div>
+
+      <div class="no-results" *ngIf="!loading && displayedProducts.length === 0">
+        <p>Aucun produit ne correspond à votre recherche.</p>
+      </div>
+    </section>
+  </div>
+</div>

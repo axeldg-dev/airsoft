@@ -161,31 +161,6 @@
   margin-bottom: 2rem;
 }
 
-/* Loading Spinner */
-.loading-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 200px;
-  width: 100%;
-}
-
-.spinner {
-  width: 50px;
-  height: 50px;
-  border: 4px solid rgba(63, 81, 181, 0.1);
-  border-radius: 50%;
-  border-left-color: var(--primary-color);
-  animation: spin 1s linear infinite;
-}
-
-.empty-message {
-  text-align: center;
-  color: var(--text-muted);
-  padding: 2rem;
-  font-size: 1.1rem;
-}
-
 /* About Section */
 .about-section {
   display: flex;
@@ -331,11 +306,11 @@
 }
 
 .contact-card {
-  background-color: var(--bg-secondary);
+  background-color: white;
   padding: 1.5rem;
   border-radius: var(--radius-standard);
   transition: var(--transition-standard);
-  box-shadow: var(--shadow-small);
+  box-shadow: var(--shadow-medium);
 }
 
 .contact-card:hover {
@@ -364,7 +339,7 @@
 
 .contact-form {
   flex: 1.5;
-  background-color: var(--bg-secondary);
+  background-color: white;
   padding: 2rem;
   border-radius: var(--radius-standard);
   box-shadow: var(--shadow-medium);
@@ -404,7 +379,7 @@
 .form-control:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.2);
+  box-shadow: 0 0 5px rgba(63, 81, 181, 0.2);
 }
 
 textarea.form-control {

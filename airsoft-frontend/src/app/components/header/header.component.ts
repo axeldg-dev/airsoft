@@ -74,6 +74,7 @@ export class HeaderComponent {
   }
 
   async goToCart(): Promise<void> {
+    console.log(this.cartService.getCart());
     if (this.cartService.getCart().length === 0) {
       return;
     }

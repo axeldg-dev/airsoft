@@ -25,7 +25,6 @@ public class StripePaymentService {
                 .addAllLineItem(getLineItems(paymentDtos))
                 .setBillingAddressCollection(SessionCreateParams.BillingAddressCollection.REQUIRED)
                 .setAllowPromotionCodes(true)
-                .setUiMode(SessionCreateParams.UiMode.EMBEDDED)
                 .build();
 
         Session session = Session.create(params);

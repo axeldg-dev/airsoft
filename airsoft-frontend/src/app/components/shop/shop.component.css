@@ -104,9 +104,16 @@
   border-radius: 4px;
   border: 1px solid #ddd;
   background-color: white;
+  color: black;
 }
 
+.sort-control label {
+  font-weight: 500;
+}
+
+
 .search-box {
+  background-color: white;
   position: relative;
   flex-grow: 1;
   max-width: 300px;

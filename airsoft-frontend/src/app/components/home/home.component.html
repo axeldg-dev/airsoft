@@ -13,7 +13,22 @@
 
   <div class="content-wrapper">
 
-    <section class="section">
+    <section id="boutique" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Boutique</h2>
+        <p class="section-subtitle">Découvrez nos répliques les plus populaires et nos dernières nouveautés.</p>
+        <a routerLink="/products" [queryParams]="{filter: 'sale'}" class="view-all">Voir toute la collection</a>
+      </div>
+
+      <div class="products-grid">
+        <div class="loading-container" *ngIf="loading">
+          <div class="spinner"></div>
+        </div>
+        <app-cards *ngIf="!loading" [cards]="saleProducts"></app-cards>
+      </div>
+    </section>
+
+    <section id="locations" class="section">
       <div class="section-header">
         <h2 class="section-title">Locations</h2>
         <p class="section-subtitle">Découvrez nos répliques de location et profitez d'une expérience de jeu inoubliable.</p>
@@ -31,23 +46,8 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">Boutique</h2>
-        <p class="section-subtitle">Découvrez nos répliques les plus populaires et nos dernières nouveautés.</p>
-        <a routerLink="/products" [queryParams]="{filter: 'sale'}" class="view-all">Voir toute la collection</a>
-      </div>
-
-      <div class="products-grid">
-        <div class="loading-container" *ngIf="loading">
-          <div class="spinner"></div>
-        </div>
-        <app-cards *ngIf="!loading" [cards]="saleProducts"></app-cards>
-      </div>
-    </section>
-
     <!-- À Propos Section -->
-    <section class="section">
+    <section id="apropos" class="section">
       <div class="section-header">
         <h2 class="section-title">Notre Histoire</h2>
         <p class="section-subtitle">Découvrez comment notre passion pour l'airsoft nous a conduits à créer cette boutique spécialisée.</p>
@@ -70,6 +70,63 @@
             ce sport accessible à tous tout en offrant le meilleur du matériel aux plus exigeants.
           </p>
           <button class="banner-btn about-btn" routerLink="/about">Notre histoire complète</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nouvelle Section Contact -->
+    <section id="contact" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Contactez-nous</h2>
+        <p class="section-subtitle">Nous sommes à votre écoute pour toutes vos questions et demandes.</p>
+      </div>
+
+      <div class="contact-container">
+        <div class="contact-info">
+          <div class="contact-card">
+            <mat-icon>location_on</mat-icon>
+            <h3>Notre Adresse</h3>
+            <p>123 Rue de l'Airsoft<br>75000 Paris, France</p>
+          </div>
+
+          <div class="contact-card">
+            <mat-icon>phone</mat-icon>
+            <h3>Téléphone</h3>
+            <p>+33 (0)1 23 45 67 89</p>
+            <p>Du lundi au samedi, 9h-19h</p>
+          </div>
+
+          <div class="contact-card">
+            <mat-icon>email</mat-icon>
+            <h3>Email</h3>
+            <p>contact&#64;airsoft-shop.fr</p>
+            <p>Réponse sous 24h ouvrées</p>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3>Envoyez-nous un message</h3>
+          <form>
+            <div class="form-group">
+              <input type="text" placeholder="Votre nom" class="form-control">
+            </div>
+            <div class="form-group">
+              <input type="email" placeholder="Votre email" class="form-control">
+            </div>
+            <div class="form-group">
+              <select class="form-control">
+                <option value="" disabled selected>Sujet de votre message</option>
+                <option value="commande">Question sur une commande</option>
+                <option value="produit">Information sur un produit</option>
+                <option value="retour">Retour/Échange</option>
+                <option value="autre">Autre demande</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea rows="5" placeholder="Votre message" class="form-control"></textarea>
+            </div>
+            <button type="submit" class="banner-btn">Envoyer</button>
+          </form>
         </div>
       </div>
     </section>

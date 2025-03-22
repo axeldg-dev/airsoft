@@ -1,0 +1,65 @@
+<header [ngClass]="{'transparent-header': isHomePage, 'black-header': !isHomePage, 'scrolled': isScrolled}">
+  <div class="header-left">
+    <a class="logo" routerLink="">AIRSOFT</a>
+    <button class="mobile-menu-toggle" (click)="toggleMobileMenu()">
+      <mat-icon>{{ isMobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
+    </button>
+  </div>
+  <div class="header-right" [ngClass]="{'show-mobile-menu': isMobileMenuOpen}">
+    <nav class="menu">
+      <a routerLink="" (click)="closeMobileMenu()" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Accueil</a>
+      <a routerLink="/products" (click)="closeMobileMenu()" routerLinkActive="active">Boutique</a>
+      <a routerLink="/subscriptions" (click)="closeMobileMenu()" routerLinkActive="active">Abonnements</a>
+      <a routerLink="/about" (click)="scrollToSection('apropos'); closeMobileMenu()" routerLinkActive="active">A propos</a>
+      <a routerLink="/contact" (click)="scrollToSection('contact'); closeMobileMenu()" routerLinkActive="active">Contact</a>
+      <div class="cart-container">
+        <a class="cart-icon" (mouseenter)="showCartPreview = true">
+          <mat-icon matBadge="{{ cartService.getCart().length }}" matBadgeColor="warn" [matBadgeHidden]="cartService.getCart().length === 0">shopping_cart</mat-icon>
+        </a>
+        <div class="cart-preview" [ngClass]="{'show': showCartPreview}" (mouseleave)="showCartPreview = false">
+          <div class="cart-preview-header">
+            <h3>Votre Panier</h3>
+            <span class="close-preview" (click)="showCartPreview = false">
+              <mat-icon>close</mat-icon>
+            </span>
+          </div>
+          <div class="cart-preview-content">
+            <div *ngIf="cartService.getCart().length === 0" class="empty-cart">
+              <p>Votre panier est vide</p>
+            </div>
+            <div *ngIf="cartService.getCart().length > 0" class="cart-items">
+              <div class="cart-item" *ngFor="let item of cartService.getCart(); let i = index">
+                <div class="cart-item-image">
+                  <img [src]="item.images[0]" [alt]="item.name">
+                </div>
+                <div class="cart-item-details">
+                  <h4>{{ item.name }}</h4>
+                  <p>{{ item.price.toFixed(2) }} €</p>
+                </div>
+                <button class="remove-item" (click)="removeFromCart(item)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="cart-preview-footer" *ngIf="cartService.getCart().length > 0">
+            <div class="cart-total">
+              <span>Total:</span>
+              <span>{{ getCartTotal().toFixed(2) }} €</span>
+            </div>
+            <div class="cart-actions">
+              <button class="clear-cart" (click)="clearCart()">
+                <mat-icon>remove_shopping_cart</mat-icon>
+                Vider le panier
+              </button>
+              <button class="checkout" (click)="goToCart(); showCartPreview = false">
+                <mat-icon>payment</mat-icon>
+                Commander
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>

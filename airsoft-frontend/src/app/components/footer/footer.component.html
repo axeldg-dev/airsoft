@@ -18,9 +18,9 @@
         <li><a routerLink="/">Accueil</a></li>
         <li><a routerLink="/products">Boutique</a></li>
         <li><a routerLink="/products" [queryParams]="{filter: 'subscription'}">Locations</a></li>
-        <li><a routerLink="/about">À Propos</a></li>
-        <li><a routerLink="/contact">Contact</a></li>
-        <li><a routerLink="/blog">Blog & Actualités</a></li>
+        <li><a routerLink="/subscriptions">Abonnements</a></li>
+        <li><a (click)="scrollToSection('apropos');">À Propos</a></li>
+        <li><a (click)="scrollToSection('contact');">Contact</a></li>
       </ul>
     </div>
 

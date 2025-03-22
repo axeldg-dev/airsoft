@@ -1,25 +1,5 @@
 <body>
-<header [ngClass]="{'transparent-header': isHomePage, 'black-header': !isHomePage, 'scrolled': isScrolled}">
-  <div class="header-left">
-    <a class="logo" routerLink="">AIRSOFT</a>
-    <button class="mobile-menu-toggle" (click)="toggleMobileMenu()">
-      <mat-icon>{{ isMobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
-    </button>
-  </div>
-  <div class="header-right" [ngClass]="{'show-mobile-menu': isMobileMenuOpen}">
-    <nav class="menu">
-      <a routerLink="" (click)="closeMobileMenu()" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Accueil</a>
-      <a routerLink="/products" (click)="closeMobileMenu()" routerLinkActive="active">Boutique</a>
-      <a routerLink="/subscriptions" (click)="closeMobileMenu()" routerLinkActive="active">Abonnements</a>
-      <a routerLink="/about" (click)="closeMobileMenu()" routerLinkActive="active">A propos</a>
-      <a routerLink="/contact" (click)="closeMobileMenu()" routerLinkActive="active">Contact</a>
-      <a class="cart-icon" (click)="goToCart(); closeMobileMenu()">
-        <mat-icon matBadge="{{ cartService.getCart().length }}" matBadgeColor="warn" [matBadgeHidden]="cartService.getCart().length === 0">shopping_cart</mat-icon>
-      </a>
-    </nav>
-  </div>
-</header>
-
+<app-header></app-header>
 <main>
   <router-outlet></router-outlet>
 </main>

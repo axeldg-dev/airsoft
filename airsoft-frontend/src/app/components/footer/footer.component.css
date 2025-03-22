@@ -54,6 +54,7 @@
 }
 
 .footer-links li {
+  cursor: pointer;
   margin-bottom: 0.8rem;
 }
 

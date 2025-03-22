@@ -6,7 +6,6 @@
         <p class="section-subtitle">Bienvenue dans notre boutique, découvrez nos produits en promotion</p>
       </div>
 
-      <!-- Système de filtres -->
       <div class="filter-container">
         <div class="filter-buttons">
           <button
@@ -53,12 +52,11 @@
         </div>
       </div>
 
-      <div class="loading-container" *ngIf="loading">
-        <div class="spinner-big"></div>
-      </div>
-
-      <div class="products-grid" *ngIf="!loading">
-        <app-cards [cards]="displayedProducts"></app-cards>
+      <div class="products-grid">
+        <div class="loading-container center-width center-height" *ngIf="loading">
+          <div class="spinner"></div>
+        </div>
+        <app-cards *ngIf="!loading" [cards]="displayedProducts"></app-cards>
       </div>
 
       <div class="no-results" *ngIf="!loading && displayedProducts.length === 0">

@@ -12,6 +12,7 @@
       <a routerLink="/subscriptions" (click)="closeMobileMenu()" routerLinkActive="active">Abonnements</a>
       <a routerLink="/about" (click)="scrollToSection('apropos'); closeMobileMenu()" routerLinkActive="active">A propos</a>
       <a routerLink="/contact" (click)="scrollToSection('contact'); closeMobileMenu()" routerLinkActive="active">Contact</a>
+      <app-theme-toggle></app-theme-toggle>
       <div class="cart-container">
         <a class="cart-icon" (mouseenter)="showCartPreview = true">
           <mat-icon matBadge="{{ cartService.getCart().length }}" matBadgeColor="warn" [matBadgeHidden]="cartService.getCart().length === 0">shopping_cart</mat-icon>

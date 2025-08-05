@@ -8,6 +8,7 @@ import {CartService} from '../../services/cart.service';
 import {HttpClient} from '@angular/common/http';
 import {NavigationEnd, Router, RouterLink, RouterLinkActive} from '@angular/router';
 import {Product} from '../../models/product.model';
+import {ThemeToggleComponent} from '../theme-toggle/theme-toggle.component';
 
 @Component({
   selector: 'app-header',
@@ -18,7 +19,8 @@ import {Product} from '../../models/product.model';
     RouterLinkActive,
     RouterLink,
     NgFor,
-    NgIf
+    NgIf,
+    ThemeToggleComponent
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'

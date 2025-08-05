@@ -1,9 +1,10 @@
 /* Footer Styles */
 .footer {
   height: auto;
-  background-color: #1a1a1a;
-  color: #f5f5f5;
+  background-color: var(--bg-footer);
+  color: var(--text-light);
   padding: 4rem 0 2rem;
+  transition: var(--transition-standard);
 }
 
 .footer-container {
@@ -43,8 +44,9 @@
 .footer-col p {
   line-height: 1.6;
   margin-bottom: 1rem;
-  color: #b0b0b0;
+  color: var(--text-secondary);
   font-size: 0.95rem;
+  transition: var(--transition-standard);
 }
 
 .footer-links {
@@ -59,9 +61,9 @@
 }
 
 .footer-links a {
-  color: #b0b0b0;
+  color: var(--text-secondary);
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: var(--transition-standard);
   font-size: 0.95rem;
   display: block;
 }
@@ -83,11 +85,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #333;
-  color: #fff;
+  background-color: var(--bg-secondary);
+  color: var(--text-light);
   border-radius: 50%;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: var(--transition-standard);
 }
 
 .social-icon:hover {
@@ -99,42 +101,46 @@
   width: 100%;
   padding: 0.8rem;
   margin-bottom: 1rem;
-  border: 1px solid #444;
-  background-color: #333;
-  color: #fff;
-  border-radius: 4px;
+  border: 1px solid var(--border-input);
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border-radius: var(--radius-standard);
+  transition: var(--transition-standard);
 }
 
 .footer-newsletter button {
   width: 100%;
   padding: 0.8rem;
-  background-color: var(--primary-color);
-  color: white;
+  background-color: var(--bg-button);
+  color: var(--text-on-primary);
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-standard);
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: var(--transition-standard);
 }
 
 .footer-newsletter button:hover {
-  background-color: var(--secondary-color);
+  background-color: var(--bg-button-hover);
 }
 
 .footer-bottom {
   text-align: center;
   padding-top: 2rem;
   margin-top: 3rem;
-  border-top: 1px solid #333;
+  border-top: 1px solid var(--border-primary);
   font-size: 0.9rem;
-  color: #888;
+  color: var(--text-muted);
   max-width: 1400px;
   margin: 0 auto;
   padding-left: 5vw;
   padding-right: 5vw;
+  transition: var(--transition-standard);
 }
 
 .footer-bottom p {
   margin: 0.5rem 0;
+  color: var(--text-muted);
+  transition: var(--transition-standard);
 }
 
 @media screen and (max-width: 992px) {

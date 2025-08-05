@@ -1,0 +1,80 @@
+.theme-toggle-container {
+  display: flex;
+  align-items: center;
+}
+
+.theme-toggle-button {
+  color: var(--text-light);
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.theme-toggle-button mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+::ng-deep .theme-menu {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  box-shadow: var(--shadow-medium);
+  min-width: 140px;
+}
+
+::ng-deep .theme-menu .mat-mdc-menu-item {
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+  border-radius: 4px;
+  margin: 4px;
+  min-height: 40px;
+}
+
+::ng-deep .theme-menu .mat-mdc-menu-item:hover {
+  background-color: var(--bg-tertiary);
+}
+
+::ng-deep .theme-menu .mat-mdc-menu-item.active {
+  background-color: var(--primary-color);
+  color: var(--text-on-primary);
+}
+
+::ng-deep .theme-menu .mat-mdc-menu-item.active:hover {
+  background-color: var(--secondary-color);
+}
+
+::ng-deep .theme-menu .mat-mdc-menu-item mat-icon {
+  margin-right: 8px;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+::ng-deep .theme-menu .mat-mdc-menu-item span {
+  font-weight: 500;
+}
+
+@media screen and (max-width: 800px) {
+  .theme-toggle-button {
+    width: 48px;
+    height: 48px;
+    margin: 0 8px;
+  }
+  
+  .theme-toggle-button mat-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+  }
+}

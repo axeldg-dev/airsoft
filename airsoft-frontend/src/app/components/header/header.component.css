@@ -108,16 +108,17 @@ header {
   right: 0;
   width: 320px;
   max-height: 400px;
-  background-color: white;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-primary);
   border-radius: 8px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-heavy);
   z-index: 1001;
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
   transition: all 0.3s ease;
   overflow: hidden;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .cart-preview.show {
@@ -128,12 +129,12 @@ header {
 
 .cart-preview-header {
   padding: 12px 15px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border-secondary);
   display: flex;
   justify-content: space-between;
   align-items: center;
   background-color: var(--primary-color);
-  color: white;
+  color: var(--text-on-primary);
 }
 
 .cart-preview-header h3 {
@@ -157,7 +158,7 @@ header {
 .empty-cart {
   padding: 20px;
   text-align: center;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .cart-items {
@@ -168,7 +169,7 @@ header {
 .cart-item {
   display: flex;
   padding: 10px 15px;
-  border-bottom: 1px solid #f5f5f5;
+  border-bottom: 1px solid var(--border-secondary);
   align-items: center;
 }
 
@@ -204,7 +205,7 @@ header {
 .cart-item-details p {
   margin: 0;
   font-size: 14px;
-  color: #666;
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
@@ -223,8 +224,8 @@ header {
 
 .cart-preview-footer {
   padding: 12px 15px;
-  border-top: 1px solid #eee;
-  background-color: #f9f9f9;
+  border-top: 1px solid var(--border-secondary);
+  background-color: var(--bg-tertiary);
 }
 
 .cart-total {
@@ -252,12 +253,12 @@ header {
 }
 
 .clear-cart {
-  background-color: #f5f5f5;
-  color: #666;
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
 }
 
 .clear-cart:hover {
-  background-color: #e0e0e0;
+  background-color: var(--border-primary);
 }
 
 .checkout {
@@ -270,18 +271,18 @@ header {
 }
 
 header.scrolled {
-  background: rgba(0, 0, 0, 0.85);
+  background: var(--bg-header);
   backdrop-filter: blur(10px);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-medium);
 }
 
 .transparent-header {
-  background: transparent;
+  background: var(--bg-header-transparent);
 }
 
 .black-header {
-  background: #1a1d22;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  background: var(--bg-header-solid);
+  box-shadow: var(--shadow-heavy);
 }
 
 main {
@@ -314,7 +315,7 @@ main {
     display: none;
     margin: 0;
     width: 100%;
-    background: rgba(0, 0, 0, 0.85);
+    background: var(--bg-header);
   }
 
   .header-right.show-mobile-menu {

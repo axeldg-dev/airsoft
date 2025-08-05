@@ -104,10 +104,11 @@
 .section-title {
   font-size: 2.2rem;
   font-weight: 600;
-  color: var(--text-dark);
+  color: var(--text-primary);
   margin-bottom: 1rem;
   position: relative;
   display: inline-block;
+  transition: var(--transition-standard);
 }
 
 .section-title::after {
@@ -218,9 +219,10 @@
 .about-content h3 {
   font-size: 1.8rem;
   margin-bottom: 1.5rem;
-  color: var(--text-dark);
+  color: var(--text-primary);
   position: relative;
   padding-bottom: 15px;
+  transition: var(--transition-standard);
 }
 
 .about-content h3::after {
@@ -306,7 +308,7 @@
 }
 
 .contact-card {
-  background-color: white;
+  background-color: var(--bg-card);
   padding: 1.5rem;
   border-radius: var(--radius-standard);
   transition: var(--transition-standard);
@@ -329,7 +331,8 @@
 .contact-card h3 {
   font-size: 1.3rem;
   margin-bottom: 0.8rem;
-  color: var(--text-dark);
+  color: var(--text-primary);
+  transition: var(--transition-standard);
 }
 
 .contact-card p {
@@ -339,7 +342,7 @@
 
 .contact-form {
   flex: 1.5;
-  background-color: white;
+  background-color: var(--bg-card);
   padding: 2rem;
   border-radius: var(--radius-standard);
   box-shadow: var(--shadow-medium);
@@ -348,9 +351,10 @@
 .contact-form h3 {
   font-size: 1.5rem;
   margin-bottom: 1.5rem;
-  color: var(--text-dark);
+  color: var(--text-primary);
   position: relative;
   padding-bottom: 10px;
+  transition: var(--transition-standard);
 }
 
 .contact-form h3::after {
@@ -368,22 +372,25 @@
 }
 
 .form-group input {
-  background-color: white;
+  background-color: var(--bg-input);
+  transition: var(--transition-standard);
 }
 
 .form-control {
   width: 100%;
   padding: 0.8rem 1rem;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border-input);
   border-radius: var(--radius-standard);
   font-size: 1rem;
+  background-color: var(--bg-input);
+  color: var(--text-primary);
   transition: var(--transition-standard);
 }
 
 .form-control:focus {
   outline: none;
-  border-color: var(--primary-color);
-  box-shadow: 0 0 5px rgba(63, 81, 181, 0.2);
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-light);
 }
 
 textarea.form-control {
